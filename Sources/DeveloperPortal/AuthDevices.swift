@@ -140,7 +140,7 @@ public extension DeveloperPortal {
             "u": session.dsid
         ]
         let responseDict = try await sendAuthenticationRequest(parameters: parameters, anisetteData: session.anisetteData, xcodeVersion: session.xcodeVersion)
-        let success =(responseDict["status"] as? Int == 0) || (responseDict["ec"] as? Int == 0) || responseDict["Status"] != nil
+        let success = (responseDict["status"] as? Int == 0) || (responseDict["ec"] as? Int == 0) || responseDict["Status"] != nil
         debugLog("[SideSign] removeAuthDevice GSA result: \(success)")
         return success
     }
