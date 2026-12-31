@@ -21,6 +21,7 @@ public enum Constants {
         public static let xcodeVersion   = "27.0 (27A5218g)"
         public static let clientAppName  = "Xcode"
         public static let clientBundleId = "com.apple.dt.Xcode"
+        public static let fallbackSerialNumber = "C02000000000"
     }
 
     // https://idmsa.apple.com/appleauth/auth/devices

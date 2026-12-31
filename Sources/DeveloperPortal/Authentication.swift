@@ -27,6 +27,7 @@ public extension DeveloperPortal {
         debugLog("[SideSign] Starting authenticate...")
         verboseLog("[SideSign] Authenticating Apple ID: \(sanitizedAppleID)")
 
+        let serialNumber = resolvedSerialNumber(from: anisetteData)
         let clientDictionary: [String: any Sendable] = [
             "bootstrap": true,
             "icscrec": true,
@@ -41,7 +42,7 @@ public extension DeveloperPortal {
             "X-Mme-Device-Id": anisetteData.deviceID,
             "X-Apple-I-MD-LU": anisetteData.localUserID,
             "X-Apple-I-MD-RINFO": anisetteData.routingInfo,
-            "X-Apple-I-SRL-NO": anisetteData.serialNumber,
+            "X-Apple-I-SRL-NO": serialNumber,
             "X-Apple-I-Client-Time": anisetteData.clientTime,
             "X-Apple-I-TimeZone": anisetteData.timeZone
         ]
@@ -303,6 +304,15 @@ public extension DeveloperPortal {
         return AuthSession(account: account, session: session)
     }
 
+    private func resolvedSerialNumber(from anisetteData: AnisetteData) -> String {
+        let trimmed = anisetteData.serialNumber.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (trimmed.isEmpty || trimmed == "0") ? Constants.GrandSlam.fallbackSerialNumber : trimmed
+    }
+
+    private func resolvedClientInfo(from anisetteData: AnisetteData) -> String {
+        anisetteData.clientInfo.replacingOccurrences(of: "<macOS;", with: "<Mac OS X;")
+    }
+
     func sendAuthenticationRequest(parameters requestParameters: [String: any Sendable], anisetteData: AnisetteData, xcodeVersion: String = Constants.GrandSlam.xcodeVersion) async throws -> [String: any Sendable] {
         let requestURL = Constants.URLs.grandSlamAuth
         let h = customHeaders
@@ -320,14 +330,14 @@ public extension DeveloperPortal {
 
         let headers: [String: String] = [
             "Content-Type": "text/x-xml-plist",
-            "X-MMe-Client-Info": anisetteData.clientInfo,
-            "Accept": "text/x-xml-plist",
+            "X-MMe-Client-Info": resolvedClientInfo(from: anisetteData),
+            "Accept": "*/*",
             "User-Agent": h.grandSlam.userAgent,
             "X-Apple-Client-App-Name": Constants.GrandSlam.clientAppName,
             "X-Apple-I-Client-Bundle-Id": Constants.GrandSlam.clientBundleId,
             "X-Xcode-Version": xcodeVersion,
             "X-Apple-App-Info": h.grandSlam.authApp,
-            "X-Apple-I-SRL-NO": anisetteData.serialNumber,
+            "X-Apple-I-SRL-NO": resolvedSerialNumber(from: anisetteData),
             "Connection": "close"
         ]
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
@@ -919,10 +929,10 @@ public extension DeveloperPortal {
             "X-Apple-I-MD": a.oneTimePassword,
             "X-Apple-I-MD-M": a.machineID,
             "X-Mme-Device-Id": a.deviceID,
-            "X-MMe-Client-Info": a.clientInfo,
+            "X-MMe-Client-Info": resolvedClientInfo(from: a),
             "X-Apple-I-MD-LU": a.localUserID,
             "X-Apple-I-MD-RINFO": a.routingInfo,
-            "X-Apple-I-SRL-NO": a.serialNumber,
+            "X-Apple-I-SRL-NO": resolvedSerialNumber(from: a),
             "X-Apple-I-Client-Time": a.clientTime,
             "X-Apple-Locale": a.locale,
             "X-Apple-I-TimeZone": a.timeZone,
