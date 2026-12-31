@@ -16,6 +16,11 @@ public enum Constants {
         public static let headerVersion  = "1.0.1"
         public static let authApp        = "com.apple.gs.xcode.auth"
         public static let userAgent      = "AuthKit/1 (Macintosh; OS X 26.6) (com.apple.dt.Xcode/26.0)"
+        // Xcode identity headers required by GrandSlam since the -20970 login regression
+        // (mirrors nab138/isideload commits 476ca11 and d5c6e65).
+        public static let xcodeVersion   = "27.0 (27A5218g)"
+        public static let clientAppName  = "Xcode"
+        public static let clientBundleId = "com.apple.dt.Xcode"
     }
 
     // https://idmsa.apple.com/appleauth/auth/devices

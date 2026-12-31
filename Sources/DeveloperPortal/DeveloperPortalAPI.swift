@@ -319,6 +319,8 @@ public final class DeveloperPortal: DeveloperPortalAPI, Sendable {
             "Accept": "text/x-xml-plist",
             "Accept-Language": "en-us",
             "X-Apple-App-Info": h.grandSlam.authApp,
+            "X-Apple-Client-App-Name": Constants.GrandSlam.clientAppName,
+            "X-Apple-I-Client-Bundle-Id": Constants.GrandSlam.clientBundleId,
             "X-Xcode-Version": apiSession.xcodeVersion,
             "X-Apple-I-Identity-Id": apiSession.dsid,
             "X-Apple-GS-Token": apiSession.authToken,
@@ -426,6 +428,8 @@ public final class DeveloperPortal: DeveloperPortalAPI, Sendable {
             "Accept": "application/vnd.api+json",
             "Accept-Language": "en-us",
             "X-Apple-App-Info": h.grandSlam.authApp,
+            "X-Apple-Client-App-Name": Constants.GrandSlam.clientAppName,
+            "X-Apple-I-Client-Bundle-Id": Constants.GrandSlam.clientBundleId,
             "X-Xcode-Version": apiSession.xcodeVersion,
             "X-Apple-I-Identity-Id": apiSession.dsid,
             "X-Apple-GS-Token": apiSession.authToken
