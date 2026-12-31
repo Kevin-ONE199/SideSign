@@ -53,12 +53,14 @@ public enum Constants {
         public static let certificatesDeveloperPortal    = URL(string: "certificates", relativeTo: developerPortalV1Base)!
         public static let grandSlamAuth             = URL(string: "https://gsa.apple.com/grandslam/GsService2")!
         public static let grandSlamValidate         = URL(string: "https://gsa.apple.com/grandslam/GsService2/validate")!
+        public static let gsaAuth                   = URL(string: "https://gsa.apple.com/auth")!
         public static let trustedDevice             = URL(string: "https://gsa.apple.com/auth/verify/trusteddevice")!
         public static let phoneBase                 = "https://gsa.apple.com/auth/verify/phone"
+        public static let phoneVerify               = URL(string: phoneBase)!
         public static func phonePutURL(mode: String = "sms") -> URL {
             URL(string: "\(phoneBase)/put?mode=\(mode)") ?? smsPut
         }
-        public static let phoneSecurityCode         = URL(string: "\(phoneBase)/securitycode?referrer=/auth/verify/phone/put")!
+        public static let phoneSecurityCode         = URL(string: "\(phoneBase)/securitycode")!
         public static let smsPut                    = URL(string: "https://gsa.apple.com/auth/verify/phone/put?mode=sms")!
         public static let appleAuthDevices          = URL(string: "https://idmsa.apple.com/appleauth/auth/devices")!
 
